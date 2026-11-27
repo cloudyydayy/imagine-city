@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201d42">
+  <title>Imagine City — คืนสุดท้ายก่อนสีจะหายไป</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="scene__art" id="scene-art" aria-hidden="true"></div>
+    <div class="scene__shade" aria-hidden="true"></div>
+    <div class="scene-transition" id="scene-transition" hidden aria-hidden="true">
+      <img id="scene-transition-image" alt="">
+    </div>
+
+    <header class="navbar container">
+      <a class="logo" href="#" aria-label="Imagine City หน้าหลัก">
+        <span>IMAGINE CITY</span>
+      </a>
+      <button class="sound-btn" id="sound-btn" type="button" aria-pressed="true">ON</button>
+    </header>
+
+    <section class="game-stage" aria-labelledby="game-title">
+      <div class="stage-content">
+        <section class="screen title-screen" id="intro-screen">
+          <div class="placeholder" aria-hidden="true">
+            <img src="assets/imagine-city.png" alt="" class="s">
+          </div>
+          <h1 id="game-title">คืนสุดท้าย<span>ก่อนสีจะหายไป</span></h1>
+          <p class="intro-copy">คืนนี้สีทุกสีใน Imagine City กำลังจะหายไป!<br>เลือกทางที่ใกล้ใจ แล้วมาค้นหาสไตล์นักเดินทางของคุณ</p>
+          <div class="primary-btn" id="start-button" type="button">
+            เริ่มออกเดินทาง 
+            <img src="assets/arrow-left.png" alt="" class="arrow-icon" aria-hidden="true">
+          </div>
+        </section>
+
+        <section class="screen screen--quiz container" id="quiz-screen" hidden aria-live="polite">
+          <div class="quiz-meta">
+            <span class="chapter-label" id="chapter-label">
+              <span id="chapter-number">บทที่ 1</span>
+              <span id="chapter-title">เมืองไร้สี</span>
+            </span>
+            <span class="route-label">ฉาก <b id="route-count">0</b> / 12</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="ความคืบหน้าของควิซ" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progress-track">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <div class="story-img" id="story-img">
+            <img src="assets/char/DGA Character.png" alt="">
+          </div>
+          <div class="dialogue">
+            <div class="quest-container">
+              <p class="scene-speaker" id="question-speaker">ดวงไฟตัวน้อย</p>
+              <h2 class="question" id="question-text"></h2>
+            </div>
+            <div class="answers" id="answers"></div>
+          </div>
+            
+        </section>
+
+        <section class="screen screen--story" id="story-screen" hidden aria-live="polite">
+          <p class="chapter-label" id="story-chapter">
+            <span id="story-chapter-number">บทที่ 1</span>
+            <span id="story-chapter-title">เมืองไร้สี</span>
+          </p>
+          <p class="story-title" id="story-title"></p>
+        <div class="story-text">
+          <p class="story-choice"><span class="student-name">นักศึกษา:</span> <span id="story-choice"></span></p>
+          <div class="response-container">
+            <div class="response">
+              <p class="story-speaker" id="story-speaker"></p>
+              <p class="story-copy" id="story-copy"></p>
+            </div> 
+          </div>
+        </div>
+          <button class="button button--primary button--next" id="story-next-button" type="button">ไปต่อ <span aria-hidden="true">➜</span></button>
+        </section>
+
+        <section class="screen screen--player-info" id="player-info-screen" hidden aria-labelledby="player-info-title">
+          <p class="chapter-label">ประตูสุดท้าย: บัตรผ่านนักเดินทาง</p>
+          <h2 class="player-info-title" id="player-info-title">ก่อนเธอจะก้าวขึ้นเวทีใหญ่</h2>
+          <p class="player-info-copy">ผู้เฝ้าประตูขอดูบัตรผ่านสักใบ กรอกเท่าที่สะดวกได้เลย ข้อไหนไม่อยากตอบก็ข้ามได้</p>
+          <form class="player-info-form" id="player-info-form">
+            <label class="form-question" for="player-name">1. ชื่อเล่นของเธอ</label>
+            <input id="player-name" name="name" type="text" autocomplete="nickname">
+
+            <label class="form-question" for="player-education">2. ตอนนี้เรียนอยู่ชั้นไหน</label>
+            <select id="player-education" name="education">
+              <option value="">เลือกได้ตามสะดวก</option>
+              <option>ม.4</option>
+              <option>ม.5</option>
+              <option>ม.6</option>
+              <option>ปวช.</option>
+              <option>ปวส.</option>
+              <option>อื่น ๆ</option>
+            </select>
+
+            <label class="form-question" for="player-track">3. เรียนสายอะไรอยู่</label>
+            <select id="player-track" name="track">
+              <option value="">เลือกได้ตามสะดวก</option>
+              <option>ศิลป์-คำนวณ</option>
+              <option>ศิลป์-ภาษา</option>
+              <option>วิทย์-คณิต</option>
+              <option>สายอาชีพ</option>
+              <option>อื่น ๆ</option>
+            </select>
+
+            <label class="form-question" for="player-province">4. อยู่จังหวัดอะไร</label>
+            <input id="player-province" name="province" type="text" autocomplete="address-level1">
+
+            <label class="form-question" for="player-discovery">5. รู้จักคณะนี้จากที่ไหน</label>
+            <select id="player-discovery" name="discovery">
+              <option value="">เลือกได้ตามสะดวก</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>เพื่อนหรือรุ่นพี่</option>
+              <option>ครูแนะแนว</option>
+              <option>งานกิจกรรม</option>
+              <option>อื่น ๆ</option>
+            </select>
+
+            <fieldset class="choice-group" id="decision-factors">
+              <legend>6. เลือกคณะโดยดูจากอะไรมากที่สุด (เลือกได้ 2 ข้อ)</legend>
+              <div class="choice-options">
+                <label><input type="checkbox" name="factors" value="ค่าเทอม">ค่าเทอม</label>
+                <label><input type="checkbox" name="factors" value="ทุนการศึกษา">ทุนการศึกษา</label>
+                <label><input type="checkbox" name="factors" value="ชื่อเสียงมหาวิทยาลัย">ชื่อเสียงมหาวิทยาลัย</label>
+                <label><input type="checkbox" name="factors" value="อาชีพหลังเรียนจบ">อาชีพหลังเรียนจบ</label>
+                <label><input type="checkbox" name="factors" value="ผลงานของรุ่นพี่">ผลงานของรุ่นพี่</label>
+                <label><input type="checkbox" name="factors" value="การเดินทาง">การเดินทาง</label>
+                <label><input type="checkbox" name="factors" value="ความชอบของตัวเอง">ความชอบของตัวเอง</label>
+                <label><input type="checkbox" name="factors" value="ผู้ปกครองสนับสนุน">ผู้ปกครองสนับสนุน</label>
+              </div>
+              <p class="choice-limit" id="factor-limit" aria-live="polite"></p>
+            </fieldset>
+
+            <label class="form-question" for="player-stage">7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ</label>
+            <select id="player-stage" name="stage">
+              <option value="">เลือกได้ตามสะดวก</option>
+              <option>เพิ่งเริ่มหาข้อมูล</option>
+              <option>กำลังเปรียบเทียบหลายที่</option>
+              <option>ตั้งใจสมัครแล้ว</option>
+              <option>รอผลสอบที่อื่นก่อน</option>
+            </select>
+
+            <fieldset class="choice-group">
+              <legend>8. เคยทำงานสร้างสรรค์อะไรมาบ้าง</legend>
+              <div class="choice-options">
+                <label><input type="checkbox" name="creative-work" value="วาดรูป">วาดรูป</label>
+                <label><input type="checkbox" name="creative-work" value="ออกแบบ">ออกแบบ</label>
+                <label><input type="checkbox" name="creative-work" value="ตัดต่อวิดีโอ">ตัดต่อวิดีโอ</label>
+                <label><input type="checkbox" name="creative-work" value="ทำเกม">ทำเกม</label>
+                <label><input type="checkbox" name="creative-work" value="จัดกิจกรรม">จัดกิจกรรม</label>
+                <label><input type="checkbox" name="creative-work" value="ถ่ายคอนเทนต์">ถ่ายคอนเทนต์</label>
+                <label><input type="checkbox" name="creative-work" value="ยังไม่เคยเลย">ยังไม่เคยเลย</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>9. อยากรับข่าวสารของคณะทางไหน</legend>
+              <div class="choice-options">
+                <label><input type="checkbox" name="news-channel" value="LINE">LINE</label>
+                <label><input type="checkbox" name="news-channel" value="อีเมล">อีเมล</label>
+                <label><input type="checkbox" name="news-channel" value="Facebook">Facebook</label>
+                <label><input type="checkbox" name="news-channel" value="Instagram">Instagram</label>
+                <label><input type="checkbox" name="news-channel" value="โทรศัพท์">โทรศัพท์</label>
+              </div>
+            </fieldset>
+
+            <button class="button button--primary button--next" type="submit">ดูบทสรุปการเดินทาง</button>
+          </form>
+        </section>
+
+        <section class="screen screen--result" id="result-screen" hidden aria-live="polite">
+          <p class="chapter-label">การผจญภัยจบแล้ว</p>
+          <h2 class="result-title" id="result-title">เธอคือนักเดินทางแบบไหน?</h2>
+          <p class="result-copy" id="result-copy"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="result-profile-section" id="result-profile-section" hidden aria-labelledby="profile-section-title">
+      <h2 class="chapter-label" id="profile-section-title">บัตรนักเดินทางของเธอ</h2>
+      <div class="profiles" id="result-profiles">  
+        <article class="profile-card">
+          <div class="placeholder" aria-hidden="true">
+            <img src="assets/imagine-city.png" alt="" class="s">
+          </div>
+          <img class="profile-character" id="result-character" src="assets/char/DGA Character.png" alt="">
+          <h3 id="result-profile-name"></h3>
+          <p id="result-careers"></p>
+          <strong id="result-school"></strong>
+        </article>
+      </div>
+      <div class="result-actions">
+        <button class="button button--next" id="download-result-button" type="button">ดาวน์โหลดรูปผลลัพธ์</button>
+        <button class="button button--next" id="share-result-button" type="button">แชร์ผลลัพธ์</button>
+      </div>
+      <p class="result-action-status" id="result-action-status" role="status" aria-live="polite"></p>
+      <button class="button button--primary button--next" id="restart-button" type="button">เล่นอีกครั้ง <span aria-hidden="true">↻</span></button>
+    </section>
+
+    <footer class="footer-note">
+      <a href="https://www.facebook.com/SPUsripatumuniversity" target="_blank"><img src="assets/facebook.png" alt=""></a>
+      <a href="https://www.instagram.com/sripatum_spu/" target="_blank"><img src="assets/Ig.png" alt=""></a>
+      <a href="https://www.youtube.com/channel/UCrXai9P4Weq5z91t2hJEI4g" target="_blank"><img src="assets/youtube.png" alt=""></a>
+      <a href="mailto:admissions@spu.ac.th" target="_blank"><img src="assets/mail.png" alt=""></a>
+    </footer>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
