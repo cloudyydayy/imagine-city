@@ -508,7 +508,7 @@ h1 span {
 .scene-speaker {
   position: relative;
   color: var(--ink);
-  background: var(--yellow2);
+  background: var(--yellow);
   width: fit-content;
   border: 3px solid var(--yellow);
   border-radius: 3px;
